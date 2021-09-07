@@ -6,7 +6,7 @@
 %define kernel_ver	4.18.0-305.3.1.el8_4
 %define kpatch_ver	0.9.3
 %define rpm_ver		1
-%define rpm_rel		3
+%define rpm_rel		4
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
@@ -28,6 +28,9 @@ Source104: CVE-2021-22555.patch
 #
 # https://bugzilla.redhat.com/1975066
 Source105: CVE-2021-3609.patch
+#
+# https://bugzilla.redhat.com/1988230
+Source106: CVE-2021-37576.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -47,7 +50,7 @@ Summary:	Live kernel patching module for kernel-%{kernel_ver_arch}
 
 Group:		System Environment/Kernel
 License:	GPLv2
-ExclusiveArch:	x86_64 ppc64le
+ExclusiveArch:	ppc64le
 
 Conflicts:	%{name} < %{version}-%{release}
 
@@ -166,6 +169,9 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Wed Sep 01 2021 Artem Savkov <asavkov@redhat.com> [1-4.el8_4]
+- powerpc: KVM guest OS users can cause host OS memory corruption [1988230] {CVE-2021-37576}
+
 * Tue Jul 27 2021 Artem Savkov <asavkov@redhat.com> [1-3.el8_4]
 - race condition in net/can/bcm.c leads to local privilege escalation [1975066] {CVE-2021-3609}
 - out-of-bounds write in xt_compat_target_from_user() in net/netfilter/x_tables.c [1980520] {CVE-2021-22555}
