@@ -6,7 +6,7 @@
 %define kernel_ver	4.18.0-305.3.1.el8_4
 %define kpatch_ver	0.9.3
 %define rpm_ver		1
-%define rpm_rel		4
+%define rpm_rel		5
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
@@ -31,6 +31,12 @@ Source105: CVE-2021-3609.patch
 #
 # https://bugzilla.redhat.com/1988230
 Source106: CVE-2021-37576.patch
+#
+# https://bugzilla.redhat.com/1981706
+Source107: CVE-2020-36385.patch
+#
+# https://bugzilla.redhat.com/1979028
+Source108: CVE-2021-0512.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -50,7 +56,7 @@ Summary:	Live kernel patching module for kernel-%{kernel_ver_arch}
 
 Group:		System Environment/Kernel
 License:	GPLv2
-ExclusiveArch:	ppc64le
+ExclusiveArch:	x86_64 ppc64le
 
 Conflicts:	%{name} < %{version}-%{release}
 
@@ -169,6 +175,10 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Wed Oct 27 2021 Artem Savkov <asavkov@redhat.com> [1-5.el8_4]
+- out-of-bounds write due to a heap buffer overflow in __hidinput_change_resolution_multipliers() [1979028] {CVE-2021-0512}
+- use-after-free in drivers/infiniband/core/ucma.c ctx use-after-free [1981706] {CVE-2020-36385}
+
 * Wed Sep 01 2021 Artem Savkov <asavkov@redhat.com> [1-4.el8_4]
 - powerpc: KVM guest OS users can cause host OS memory corruption [1988230] {CVE-2021-37576}
 
